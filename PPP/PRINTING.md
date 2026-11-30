@@ -1,5 +1,88 @@
 # H2C printing and fit checks
 
+## V4 Upper TPU HoldBall: recessed ball seat
+
+`PPP-Cylinder-V4-Upper-TPU-HoldBall.scad`, `.stl` and `.3mf` are a
+separate upper alternative. The ball seat is **carved inside the original
+33 mm round head**, with a tangent 0.4 mm rounded edge. There is **no
+projecting cup, raised collar or added neck**. All head surfaces remain
+inside the original spherical envelope. Existing V4 files are unchanged.
+
+| Feature | HoldBall dimension |
+|---|---|
+| Maximum head OD | 33 mm, unchanged |
+| Female socket ID / engagement / root OD | 11.60 / 20 / 16.40 mm, unchanged |
+| Actual overall height | 94.930 mm; original rounded upper was 100 mm |
+| Spherical seat opening after rounding | 23.000 mm, not a pre-rounding nominal diameter |
+| Rounded outer rim diameter | Approximately 24.038 mm |
+| Ball / seat curvature | 40 mm ball / 20.2 mm spherical radius |
+| Bowl depth from highest rim / axial floor thickness | 3.664 / 2.0 mm |
+| Separate tip-test coupon | Exact top 30 mm, unscaled; same 33 mm maximum OD |
+
+Removing the original crown necessarily lowers the upper by **5.070 mm**.
+Keeping the original 100 mm height would require extending another part
+of the head or body, which this recessed-only version deliberately does
+not do. The outside below the recess follows the original V4 profile;
+the socket, reinforced root, neck and lower blend are unchanged. The
+internal 45-degree conical roof closes earlier to leave a solid bowl floor
+instead of opening into the tube. Keep the original V2 lower/middle pipes
+and external tape retention; do not scale this upper to recover height.
+
+**A typical 1 L soda bottle uses a nominal 28 mm closure, not 35 mm.**
+That nominal bottle-neck/thread size is **not the cap's usable inside
+diameter**. For example, [Petainer's 1 L soda bottle](https://www.petainer.com/pet-plastic-bottles/soda-bottles/1l-soda-bottle-28mm-pco-1810-straight)
+uses 28 mm PCO 1810; a [PCO 1881 cap manufacturer's dimensions](https://deltaelnile.com/en/closure-pco-1881.html)
+give approximately 29.6-30.0 mm outside diameter.
+The SCAD's **26.2 mm cap-opening assumption is not a measured cap
+specification or a compliance claim**. The rounded rim is smaller, but
+the retained 33 mm shoulder below it can prevent deeper insertion.
+Measure the actual event cap's smallest threaded opening and depth, and
+perform the required physical test; rim diameter alone cannot prove a
+pass. If the test requires the entire 33 mm head to enter a smaller cap,
+that conflicts with keeping the original maximum head diameter.
+
+The `.3mf` is an **editable, unsliced Bambu Studio H2C right 0.4 mm**
+two-plate project, with fresh previews. **Print plate 1 first**:
+
+| Plate | Object | Local estimate including brim/startup |
+|---|---|---|
+| 1 | Top 30 mm ball/cap test coupon | 7.8 g / 50 min |
+| 2 | Complete upper with 23 mm seat | 14.0 g / 1 h 35 min |
+
+`PPP-Cylinder-V4-Upper-TPU-HoldBall-TipTest30mm.stl` is an exact cut
+of the full model above Z=64.930 mm, translated so the cut face is on
+the bed. It preserves the same bowl, rounded rim, 33 mm shoulder, wall
+and internal roof; it is **not a scaled-down upper or a separate cup**.
+Print the coupon **cut face down and bowl up**, remove the brim and
+check the actual ping-pong ball and cap before printing plate 2. It
+does not include or test the lower pipe connection.
+
+The project retains the source
+project's actual **Generic TPU @BBL H2C 0.4 nozzle** preset, not a
+verified Bambu TPU for AMS preset. Confirm the profile and feed route
+match the actual TPU spool; the filename does not establish AMS
+compatibility. Settings: 0.20 mm layers, four walls, 0% sparse infill,
+6 mm outer brim, no supports, 230 C nozzle, 35 C Engineering Plate,
+25/35 mm/s outer/inner walls and 300/500 mm/s2 outer/default acceleration.
+Print the full upper **socket down and bowl up**. Do not put supports
+in either cavity.
+
+The supplied project contains no Gcode and no print was sent.
+Re-slice for the actual printer, plate and material. After removing
+the brim, dry-fit the original connector, check the actual cap and gently
+seat a 40 mm ping-pong ball. The bowl centers the ball without an undercut
+or snap fit; release, TPU deformation and flight performance still need
+physical trials.
+
+Keep the original cylinder SCAD sources beside this file; it reuses their
+profile functions. The SCAD defaults to `part="upper_body"`:
+`openscad -o PPP-Cylinder-V4-Upper-TPU-HoldBall.stl PPP-Cylinder-V4-Upper-TPU-HoldBall.scad`.
+For the coupon, select `part="tip_test"` in OpenSCAD and export as
+`PPP-Cylinder-V4-Upper-TPU-HoldBall-TipTest30mm.stl`.
+`tip_test_length=30` controls only the crop, not the full model or its
+scale. Changing the seat parameters requires regenerating both STLs
+and both plates in the 3MF.
+
 ## PPP cylinder V4: measured five-foot flange and hollow alignment cup
 
 V4 keeps the **50 mm central TPU flange** and its working pipe connection,
