@@ -233,24 +233,29 @@ This is not a uniform 1.016 mm horizontal radius increase. Sloping walls require
 | Glass thickness allowance | **1.016 mm** |
 | Additional adhesive allowance | **0.20 mm**, provisional |
 | Shell outside diameter, excluding wrap flange | **256.452 mm** |
-| Printed outside diameter, including wrap flange | **264.452 mm** |
+| Circular outside diameter, including wrap flange | **264.452 mm** |
+| Overall printed width/depth with box seating lid | **279.4 x 279.4 mm**; see section 11 |
 | Printed height / flat wrap-support plane | **119.774 mm** |
+| Finished film plane with glass and bedding over the rim | **120.990 mm**, using the same 1.216 mm lining allowance |
 | Installed mirror-front rim height | **117.774 mm** |
 | Wrap flange clear opening / flat radial bonding width | **250 mm / 7.226 mm** |
-| Wrap plane above mirror-front rim | **2 mm** |
-| Wrap plane above assumed cup top | **14.174 mm** |
+| Smooth outside rim / glass-wrap height | **15 mm vertically below the printed rim top** |
+| Outside rim collar radial wall thickness | **2.4 mm** |
+| Rubber-band groove / retaining lip | **None**; smooth cylindrical outside surface |
+| Finished film plane above mirror-front rim | **3.216 mm**; bare printed support is 2 mm above it |
+| Finished film plane above assumed cup top | **15.390 mm** |
 | Minimum modeled wrap-to-cup clearance | **10 mm**, checked by a CAD assertion |
 | Cup top with assumed 101.6 mm exterior height | **105.6 mm** above device bottom |
 | Nominal focus above device bottom | **25.963 mm** |
 | Design assembly target | At most **296 mm** per dimension, leaving 4 mm total margin within the 300 mm rule limit |
 | Curved lining area | Approximately **785 cm2**, excluding seams and waste |
 | Nominal tile count | Approximately **3,141** 5 x 5 mm tiles by area; allow about **3,700** with cutting/seam waste |
-| Printed solid geometry volume, including wrap flange | Approximately **235.37 cm3** from the exported mesh |
-| ABS mass estimate | Approximately **245 g** at an assumed 1.04 g/cm3; slicer settings and filament determine actual mass |
+| Earlier collector-only volume, before box seating lid | Approximately **235.37 cm3**; the added square lid/skirt increases this |
+| Earlier collector-only ABS mass estimate | Approximately **245 g** before the box lid/skirt, at assumed 1.04 g/cm3; slicer settings and filament determine actual mass |
 
 The floor is not tiled. Its narrow perimeter transition joins the mounting surface below the tile's intended front edge. The wrap flange is a continuous flat annulus outside the 250 mm clear opening; it does not put a printed lid over the aperture. The STL contains ABS only; glass, adhesive, plastic film, water, and focus markers are not printable geometry.
 
-A future **296 mm outside-width box with 2.4 mm walls** would have a 291.2 mm interior width and approximately **13.4 mm radial space** at the wrap flange, or 17.4 mm beside the widest shell below it, before tape and assembly clearances. Space increases lower down. No box, loose insulation, or added pedestal is included in this first STL; all later parts must remain within the full assembled cube. Elevating the collector changes its distance to the lamp and requires fresh calibration.
+The box integration in section 11 supersedes the earlier thin-wall-box concept: an **11-inch outside-width XPS box** with **1-inch or 1.5-inch walls** supports an integrated square lid lower on the bowl. Its wide upper rim remains above the foam box. The printed part includes the lid/locating skirt, not the foam box or loose insulation. Elevating the collector changes its distance to the lamp and requires fresh calibration.
 
 ### 6.4 Why 250 mm is the starting size, not a proven optimum
 
@@ -264,7 +269,7 @@ For the same flat floor and nominal focus, aperture changes both curved area and
 
 Areas assume a smooth paraboloid; glass masses assume 1.016 mm of solid glass at 2.5 g/cm3 and exclude adhesive/backing. Cavity volumes are geometric air-space volumes before subtracting the cup, not additional water volumes.
 
-**Only the cup contains 100 mL of water.** A larger reflector primarily adds air and solid material, not more water. For the 250 mm cavity, roughly 3 L of air has only about **3.6 J/K** heat capacity at ordinary room conditions, whereas 100 g water has about **418 J/K**. The glass tiles are roughly **167 J/K** and the solid ABS geometry including the wrap flange roughly **318 J/K**, using illustrative heat capacities of 0.84 and 1.3 J/(g*K). Those material properties are estimates, and the entire solid will not necessarily reach one uniform temperature during a trial, but their thermal mass is a much larger concern than trapped air. Convection and evaporation remain separate losses.
+**Only the cup contains 100 mL of water.** A larger reflector primarily adds air and solid material, not more water. For the 250 mm cavity, roughly 3 L of air has only about **3.6 J/K** heat capacity at ordinary room conditions, whereas 100 g water has about **418 J/K**. The glass tiles are roughly **167 J/K** and the earlier collector-only ABS geometry including the wrap flange roughly **318 J/K**, before adding the box lid/skirt, using illustrative heat capacities of 0.84 and 1.3 J/(g*K). Those material properties are estimates, and the entire solid will not necessarily reach one uniform temperature during a trial, but their thermal mass is a much larger concern than trapped air. Convection and evaporation remain separate losses.
 
 The 250 mm aperture is 34.1 mm larger than the 215.9 mm lamp-reflector mouth, leaving **17.05 mm extra radius**. This is a practical first-test allowance, not a calculated beam cutoff. Moving to 280 mm adds about **37% curved glass area/mass** while increasing the available annular projected collecting area by about **28%**, and uses insulation space. Prefer the larger size only if its added rings demonstrably deliver enough useful radiation to the water.
 
@@ -298,21 +303,38 @@ An 85-degree-C surface reading is **not equivalent to 85-degree-C average water 
 ### 6.6 CAD deliverables and acceptance
 
 - **Editable source:** `ThermoDynamicsParabolicMirrorCollector.scad`.
-- **Printable shell:** `ThermoDynamicsParabolicMirrorCollector.stl`.
+- **Printable shell with box lid:** `ThermoDynamicsParabolicMirrorCollector.stl` defaults to 1-inch foam walls; `ThermoDynamicsParabolicMirrorCollector-Box1p5in.stl` is the separate 1.5-inch-wall version. Both use an 11-inch outside box width.
 - OpenSCAD preview shows ghosted continuous lining, water, and nominal focus; these references are excluded from STL export. The preview does not represent individual glass tiles.
 - Change cup parameters and re-export if measured internal dimensions differ. Change tile/bedding parameters if the assembled lining thickness differs. Do not scale the STL globally: scaling also changes cup fit, focus, and thickness allowances.
 - Print upright with the flat base on the bed. The near-floor wall rises at only about **29 degrees above horizontal**, steepening toward the rim, and the wrap flange adds an outward overhang; obtain slicer-specific support/overhang guidance for ABS. Supports and brim, if used, are manufacturing aids to remove, not extra competition geometry. Avoid sanding away the calculated mirror backing offset.
 - Verify finished dimensions after ABS shrinkage, flat-floor stability with the actual cup, secure heat-compatible tiles, dry water isolation, and timed cup removal before powered comparisons.
-- The exported mesh is one watertight, consistently oriented solid with a flat 70 mm support, planar wrap flange, and approximately **264.452 x 264.452 x 119.774 mm** print bounds. This verifies geometry, not thermal safety or performance.
+- The earlier collector-only mesh had approximately **264.452 x 264.452 x 119.774 mm** bounds. The integrated box lid increases the print footprint to **279.4 x 279.4 mm**, without changing the collector's 119.774 mm height or its optical cavity. This verifies nominal geometry, not thermal safety or performance.
 - Parameter checks cover the default design, a 280 mm aperture, and a cylindrical-cup calculation; insufficient wrap clearance, an oversized assembly, and a cup overfill are explicitly rejected.
 
 ### 6.7 Aperture-only plastic-wrap cover
 
-The film spans the **250 mm opening at z = 119.774 mm**, bonding only to the 7.226 mm-wide flat annular rim. Do not stretch it around the body or obstruct any future external insulation space. Its purpose is to reduce bulk air exchange and associated convection/evaporation losses; it does not eliminate heat loss.
+The film spans the **250 mm opening** above the glass-covered rim. The printed annular support is at **z = 119.774 mm** and is **7.226 mm wide**. Allowing the same 1.016 mm glass plus 0.20 mm bedding on top places the nominal finished film plane at **z = 120.990 mm**. Drape the film perimeter down over the outside edge, rather than wrapping the entire body. Its purpose is to reduce bulk air exchange and associated convection/evaporation losses; it does not eliminate heat loss.
 
-Keep the film taut but unstressed, allow for thermal slackening, and keep it away from sharp glass edges. Nominal clearances are **14.174 mm above the assumed cup rim** and **72.848 mm above the initial water surface**. Use **5 mm maximum downward sag** as an initial assembly acceptance target, rechecked hot; this is a design target, not a film rating. Nothing, including softened film, may touch the water. Keep all film/tape edges within the assembled 296 mm design target.
+The outside rim is now a **smooth 15 mm-tall vertical collar**, with **no rubber-band groove or retaining lip**. The 15 mm dimension replaces the earlier 20 mm vertical glass-wrap strip; it is not the radial wall thickness or the top-landing width. The full top landing and smooth outer surface remain available for glass wrap. The collar has a **2.4 mm radial wall thickness** and ends at **z = 104.774 mm**.
 
-**Cup-access constraint:** The rules put Device Setup Time before water/cup insertion and prohibit later modifications other than cup insertion/removal. A permanently sealed, unbroken film sheet would prevent the required sequence. Do not plan to peel the cover off, re-tape it, or add it after inserting the competition cup.
+In the default 1-inch-wall version, the collar bottom clears the square printed lid's upper surface by approximately **14.90 mm**. Both wall-thickness variants include this collar. The optical shape, clear aperture, box seating fit, and printed bounding dimensions are unchanged; the extra rim glass adds 1.216 mm to the assumed finished assembly height. A rubber band is **not mechanically captured** on the smooth rim; secure film retention must be checked separately rather than relying on the removed groove.
+
+The flexible backing may follow the rim, but the individual glass tiles cannot bend. Separate or cut backing strips as needed and fit individual tiles around the transition without forcing glass around a sharp corner. The 7.226 mm printed top landing accommodates one nominal 5 mm tile row; the 15 mm vertical surface spans three nominal tile heights before accounting for seams and edge clearance. Do not rely on pressure from a band to retain loose tiles. The preview's continuous lining is a placement reference, not a simulation of individual tiles over the rim.
+
+| Optional low-stretch band starting fit, without a groove | Specification |
+| --- | --- |
+| Suggested material | Thin, unreinforced silicone band with a service rating suitable for measured rim temperature; verify actual composition |
+| Suggested band width | Approximately **3 mm / 1/8 inch**; no dedicated band seat is provided |
+| Starting relaxed laid-flat length | Approximately **381 mm / 15 inches** |
+| Corresponding relaxed loop circumference | Approximately **762 mm / 30 inches** |
+| Bare smooth-rim circumference | Approximately **831 mm / 32.71 inches**, before glass/film/band-thickness allowance |
+| Nominal extension around bare rim | Approximately **9.0%**; installed glass increases this, and actual force depends on band material and cross-section |
+
+These are starting fit dimensions, not a tested holding-force or temperature certification. Do not confuse laid-flat length with loop diameter or circumference. Test on a cool, empty device first, using the least tension that securely holds the film. Remove print burrs or support residue, protect sharp glass edges, and verify that the film and band do not tear or slip off the smooth rim. Do not carry the device by the band or film.
+
+Keep the film taut but unstressed, allow for thermal slackening, and keep it away from sharp glass edges. With the rim-top glass allowance, nominal clearances are **15.390 mm above the assumed cup rim** and **74.064 mm above the initial water surface**. Use **5 mm maximum downward sag** as an initial assembly acceptance target, rechecked hot; this is a design target, not a film rating. Nothing, including softened film, may touch the water. Keep all film/tape edges within the assembled 296 mm design target. Stretch the band clear of the glass edge during installation rather than dragging it over the tiles.
+
+**Cup-access constraint:** Install the cover and band on the empty device during Device Setup Time, before the water cup is inserted. This avoids stretching a band around a filled cup and disturbing the water. The rules put Device Setup Time before water/cup insertion and prohibit later modifications other than cup insertion/removal. A permanently sealed, unbroken film sheet would prevent the required sequence. Do not plan to peel the cover off, re-tape it, or add/resecure the band after inserting the competition cup.
 
 A provisional access arrangement is **two perpendicular 90 mm center slits** with a second preinstalled, loosely overlapping split-film layer, so the cup itself can displace the flaps during insertion and removal. All cuts and attachments must be completed during Device Setup Time; do not manually rearrange flaps during heating. This is **not an airtight seal**, and no 90 mm slit dimension is guaranteed to fit every cup. Rehearse insertion/removal with the actual cup and verify the opening does not tear, snag, lift the device, or leave film attached to the cup.
 
@@ -344,7 +366,7 @@ The comparison uses the current `ThermoDynamicsHeatCollectionCup.scad` and `Ther
 | Mirror thickness | No dedicated glass allowance | 1.016 mm glass plus 0.20 mm provisional bedding | Preserves the intended new mirror-front envelope mechanically. |
 | Aperture-cover attachment | No dedicated flat wrap flange | 7.226 mm radial flat wrap flange | Supports an aperture-only film cover, subject to the access/safety conditions in section 6.7. |
 | Empty cavity to optical rim | About 1.97 L | About 3.01 L | About 53% larger; excludes the cup. |
-| Empty cavity to new wrap plane | No dedicated wrap plane | About 3.11 L | Includes the 2 mm gap above the new mirror rim. |
+| Empty cavity to bare printed wrap plane | No dedicated wrap plane | About 3.11 L | Includes the original 2 mm gap; rim-top glass increases this to about 3.17 L. |
 | Illustrative air outside the cup | About 1.59 L to old rim | About 2.74 L to new wrap | Excludes air inside the cup above the water; see section 7.3 for total air. Assumes the same exterior cup: 60 mm base, 76.2 mm mouth, 101.6 mm height, with a linear taper. |
 
 The existing ellipse's source focus is 278 mm above the insert's own bottom. Matching a 400 mm bulb/source reference would place that bottom about 122 mm above the Testing Surface, ignoring the difference between bulb bottom and effective emitter. Measure the actual foam-box installation rather than assuming that the source is always at its design focus.
@@ -373,12 +395,12 @@ These are energy requirements, not modeled lamp-to-water efficiencies or measure
 
 ### 7.3 Air volume and the energy used to warm it
 
-**Main result:** The new design contains approximately **1.14 L more air** than the Cup under the assumptions below. Heating one initial air charge from 25 to 85 degrees C requires approximately **83 J more**, equivalent to only **0.20 degrees C** of sensible heating in 100 mL water. This comparison does not predict the actual change in final water temperature. Repeated warm-air leakage, evaporation, and the glass/ABS thermal mass can have much larger effects than heating the initial air charge.
+**Reference result before glass is added over the top rim:** The new design contains approximately **1.14 L more air** than the Cup under the assumptions below. Heating one initial air charge from 25 to 85 degrees C requires approximately **83 J more**, equivalent to only **0.20 degrees C** of sensible heating in 100 mL water. The later rim-top glass correction is shown below. This comparison does not predict the actual change in final water temperature. Repeated warm-air leakage, evaporation, and the glass/ABS thermal mass can have much larger effects than heating the initial air charge.
 
 #### Volume assumptions and boundaries
 
 - Old Cup boundary: cavity from its cup-support floor to its optical rim. No extra cover gap is assumed because this CAD has no defined wrap flange.
-- New boundary: finished lined cavity to the aperture-only film plane, 2 mm above its mirror-front rim.
+- Reference new boundary: lined bowl cavity to the original bare printed wrap-support plane, 2 mm above its mirror-front rim, before adding glass over the rim top.
 - Both use the same illustrative exterior cup frustum: bottom diameter 60 mm, mouth diameter 76.2 mm, height 101.6 mm. Its outer displaced volume is approximately **0.37181 L**.
 - The provisional internal cup frustum from section 6.1 has capacity **0.30568 L**; after adding 0.100 L water, its headspace contains approximately **0.20568 L air**. These dimensions and this capacity are modeling assumptions, not measured specifications for every nominal 9 oz cup.
 - Total air includes both the air outside the cup and the headspace inside it. The earlier approximately 1.59/2.74 L figures describe **outside-cup air only**.
@@ -422,6 +444,8 @@ average_power     = Q_air_reference / heating_seconds
 ```
 
 This is a constant-pressure sensible-heating comparison for one initial air inventory, suitable as an approximate scale for the unpressurized, imperfectly covered device. It is not a measurement of instantaneous stored internal energy in a fixed geometric volume: density changes and air can escape as it heats. A truly sealed, rigid dry-air parcel would use constant-volume specific heat instead, but that is not the proposed device. Do not seal the apparatus to create pressure.
+
+**Rim-top glass correction:** The current design reserves glass/bedding over the rim, raising the assumed film plane another **1.216 mm**. For a 250 mm clear opening, this adds approximately **0.0597 L** of headspace. Total new air becomes about **3.003 L**, and the illustrative 25-to-85 air energy becomes about **217.3 J**, rather than 213.0 J. The corrected difference versus the Cup is about **87.1 J**, or **0.208 degrees C** of equivalent water heating. This small correction does not change the main thermal conclusion. The below-rim collar itself remains outside the optical cavity.
 
 For comparison, 100 g water warming from 25 to a **uniform** 85 degrees C requires about **25,080 J**. The corresponding initial-air budgets above are approximately **0.52%** and **0.85%** of that energy. Surface water at 85 degrees C with cooler water below does not establish that the water accumulated 25,080 J.
 
@@ -603,7 +627,7 @@ The lamp's 215.9 mm reflector mouth is not a measured beam diameter at the colle
 
 **A:** Yes, warming more air requires more energy, but distinguish **warming the initial air once** from **continually replacing warm air with cool room air**.
 
-Under section 7.3's illustrative cup geometry, total air increases from about **1.80 to 2.94 L**. Heating one initial air charge from 25 to 85 degrees C requires approximately **130 versus 213 J**, a difference of **83 J**. That is equivalent to only about **0.20 degrees C** of sensible heating in 100 mL water, not a prediction that water will finish exactly 0.20 degrees C cooler. Actual air temperature is unmeasured and need not equal the hottest water temperature.
+Under section 7.3's illustrative cup geometry, total air increases from about **1.80 to 3.00 L**, including the later rim-top glass allowance. Heating one initial air charge from 25 to 85 degrees C requires approximately **130 versus 217 J**, a difference of **87 J**. That is equivalent to only about **0.21 degrees C** of sensible heating in 100 mL water, not a prediction that water will finish exactly 0.21 degrees C cooler. Actual air temperature is unmeasured and need not equal the hottest water temperature.
 
 Continuous leakage can consume much more energy because incoming room air must repeatedly be warmed. Evaporation, conduction, radiation, and warming added glass/ABS also matter. As temperatures rise, these losses generally increase; they are not determined by the cavity's air volume alone.
 
@@ -617,11 +641,90 @@ Continuous leakage can consume much more energy because incoming room air must r
 
 The design objective is **the smallest collector that directs substantial additional radiation into the actual water region under the real lamp, with the added collection exceeding added thermal losses**. Use the existing Cup as the matched-condition control. Compare a recalculated finite-source ellipsoid with the parabola before claiming an improvement; neither size alone nor a nominal geometric focus establishes the best design.
 
+### Q: Is the new collector about 1 cm deeper, and how much lamp energy does that lose?
+
+**A:** The old Cup's optical rim is **108 mm above its device bottom**, versus **117.774 mm** for the new mirror rim, a difference of **9.774 mm**. The new wrap-support rim is **119.774 mm** above its bottom. Measured from the cup-support floor rather than the device bottom, optical depths are **105 versus 113.774 mm**.
+
+There is no fixed energy loss per centimeter of bowl depth. If both device bottoms stay at the same Testing Surface elevation, the new upper rim is actually closer to the bulb. Raising either device on a box changes its absolute lamp distance. The focal target's height and where rays strike the water are separate from aperture height.
+
+For illustration only, free-space irradiance from an ideal point source varies as `1/distance^2`; moving a surface farther away from 28 to 29 cm would reduce that irradiance by `1 - (28/29)^2`, approximately **6.8%**. This does not predict captured power for the actual lamp reflector, extended bulb, different apertures, or reflected rays inside the bowl. A measured beam profile or representative optical/thermal trials are needed.
+
+## 11. Eleven-inch XPS support box and integrated seating lid
+
+### 11.1 Outside dimensions and fit
+
+**11 in = 279.4 mm.** Specify the **finished outside width and depth**, not the internal opening, as **279.4 x 279.4 mm**. This leaves **20.6 mm total allowance per dimension**, or 10.3 mm on each side when centered, within the 300 mm rule limit. Include tape, seams, fasteners, film edges, and attachments in the finished measurement. The square printed seating lid uses this same footprint.
+
+| Box construction | 1-inch walls | 1.5-inch walls |
+| --- | --- | --- |
+| Finished outside width/depth | 279.4 x 279.4 mm | 279.4 x 279.4 mm |
+| Actual nominal wall thickness | 25.4 mm | 38.1 mm |
+| Clear square inside opening | 228.6 x 228.6 mm | 203.2 x 203.2 mm |
+| Printed locating skirt outside width/depth | 227.6 x 227.6 mm | 202.2 x 202.2 mm |
+| Skirt clearance to foam, per side | 0.5 mm | 0.5 mm |
+| Bowl diameter immediately below seating plane | 224.6 mm | 199.2 mm |
+| Bowl clearance to foam, per side | 2 mm | 2 mm |
+| Box-top seating plane above collector bottom | 86.675 mm | 66.030 mm |
+| Bare printed wrap-support plane above box top | 33.099 mm | 53.743 mm |
+| Finished film plane with rim-top glass above box top | 34.315 mm | 54.959 mm |
+
+The 250 mm aperture and 264.452 mm wrap rim cannot sink completely into either inside opening. A lid flush with the aperture would require cutting away/reprofiling the upper foam walls. Instead, the implemented square lid seats **lower on the bowl**, leaving the wide upper aperture exposed above the box. This preserves full nominal foam-wall thickness and leaves the optical profile and water target unchanged.
+
+**Default: 1-inch walls.** The wider inside opening lets the collector sit **20.645 mm deeper** than in the 1.5-inch-wall box, leaving 33.099 mm of printed wrap-rim height, or 34.315 mm to the film over the assumed glass layer, above the box. The seating calculation uses the deepest position maintaining the selected **2 mm bowl-to-foam clearance per side** below the lid; do not lower it further without revising the box clearance or cutting the walls.
+
+The integrated lid is **3.2 mm thick**. Its **6 mm-deep locating skirt** has **2.4 mm walls** and slides inside the box opening; the square lid rests on the foam's top edges. There is no commercial cooler or thermos. The locator is not a clamp: verify finished ABS dimensions after shrinkage and trim foam accurately without forcing the print.
+
+### 11.2 Choosing height and cutting the box
+
+Do not confuse **box outside height** with the height of the collector's bottom above the Testing Surface. Part of the bowl hangs below the seating lid:
+
+```text
+collector_bottom_elevation = box_outside_height - seating_plane_z
+finished_height = box_outside_height + (120.990 - seating_plane_z)
+```
+
+| Height example / geometric limit | 1-inch walls | 1.5-inch walls |
+| --- | --- | --- |
+| Finished height with a 175 mm-tall box | 209.315 mm | 229.959 mm |
+| Finished height with a 240 mm-tall box | 274.315 mm | 294.959 mm |
+| Maximum nominal box height for the 296 mm design target | 261.685 mm | 241.041 mm |
+| Box height placing the collector bottom 175 mm above the Testing Surface | 261.675 mm | 241.030 mm |
+
+The CAD uses a **175 mm outside-height box** as an explicit preview/clearance assumption, not a required final height. Change `box_outer_height` before previewing a different box. Its default floor-board thickness is **25.4 mm**; change `box_floor_thickness` if using a different base. Assertions check floor clearance and the total assembled-height target. Neither value adds foam geometry to the STL.
+
+With the collector bottom elevated by 175 mm, either wall variant reaches **295.990 mm total height** including rim-top glass/bedding. The different required box heights above are why the earlier 175 mm support calculation must not be used directly as the wall-panel height. The printed part alone remains 119.774 mm high.
+
+To keep the outside footprint correct with a simple butt-joint wall layout, use two opposite wall panels spanning **279.4 mm**, and the two panels between them spanning the **inside width** from the table. These dimensions exclude adhesive-joint thickness: deduct the measured joint thickness as needed to maintain the finished outside size. If using a full-width bottom board with walls standing on it, wall-panel height is `finished_box_height - actual_bottom_board_thickness`; a different joint layout needs its own cut allowance. Measure the assembled box before permanently fitting the lid.
+
+### 11.3 Files and thermal limitations
+
+- `ThermoDynamicsParabolicMirrorCollector.stl`: default fit for **25.4 mm / 1-inch walls**.
+- `ThermoDynamicsParabolicMirrorCollector-Box1p5in.stl`: separate fit for **38.1 mm / 1.5-inch walls**.
+- Both come from `ThermoDynamicsParabolicMirrorCollector.scad`, which defaults to `box_wall_thickness = 25.4`. Set `box_wall_thickness = 38.1` to export the 1.5-inch variant; re-export rather than globally scaling a mesh.
+- Set `show_box_preview = true` to see a ghosted box. The foam is a reference only and is never part of the printable STL.
+- The seating plane differs between variants. Do not mix a wall-thickness-specific mesh with the wrong box opening and assume it will locate correctly.
+- The skirt/lid adds substantial ABS area and an outward print overhang. The downward rim collar also starts above the lid, so provide removable support beneath it rather than starting the collar in midair. Check supports, warping, print-bed capacity, and finished flatness. Remove all manufacturing supports before use.
+
+| Exported printed part, excluding foam/glass/tape | 1-inch-wall default | 1.5-inch-wall variant |
+| --- | --- | --- |
+| Overall STL bounds | 279.4 x 279.4 x 119.774 mm | 279.4 x 279.4 x 119.774 mm |
+| Solid geometry volume | 369.25 cm3 | 394.84 cm3 |
+| Estimated ABS mass at 1.04 g/cm3 | 384 g | 411 g |
+
+Both exports are single watertight, consistently oriented solids. Horizontal mesh sections confirm that the seating lid and locating skirt do not intrude into the original mirror mounting cavity; the flat 70 mm cup floor and aperture-only wrap rim are retained. Parameter checks cover both wall thicknesses and reject an over-height assembly. These are geometry checks, not thermal certification.
+
+The additional lid and collar mass is outside the optical cavity and will not necessarily reach the water temperature, but it can conduct and store heat. Include the finished box/lid/collar in calibration rather than reusing collector-only temperature predictions.
+
+**This is a mechanical fit design, not approval of XPS near the heat source.** Keep XPS out of the optical cavity and away from direct lamp exposure, but do not assume the lid alone guarantees adequate thermal shielding. FOAMULAR NGX's published maximum service temperature is approximately **74 degrees C**. Measure the foam/ABS contact temperatures and respect the exact board's service rating with an appropriate margin; the foam's hot-side temperature is not established by the water temperature. Foil tape alone is not a conductive thermal break, and fiberglass-backed heat-shield tape remains prohibited. Do not perform powered testing until the selected materials and shielding arrangement are suitable.
+
+The lid/skirt and rim collar stay outside the mirror mounting cavity, so they do not change its air volume; the separate rim-top glass correction is included in section 7.3. Air in the surrounding support box is a separate thermal compartment, and total thermal behavior and prediction calibration can change. Select box height by safe, representative lamp testing, not by automatically filling the 300 mm height allowance.
+
 ## References
 
 - Supplied 2027 Division B Rules Manual, Thermodynamics B, B56-B58: construction section 3; competition area section 4; device procedure section 5, Part II; scoring section 6.
 - [Official 2027 Rules page](https://www.soinc.org/rules-2027).
 - [Official Thermodynamics event page](https://www.soinc.org/thermodynamics-b), which states that the current Rules Manual takes precedence over supporting resources.
+- [FOAMULAR NGX 150 product data sheet](https://mcprod.idi-insulation.com/media/pdfresources/1004637_data_sheet.pdf): approximately 74-degree-C maximum service temperature; verify the exact selected board and current manufacturer documentation.
 - User-supplied "Clamp Lamp with Reflector" dimension image, product number 0151: reference fixture dimensions only; manufacturer/model and electrical rating not independently verified.
 - User-supplied Vehipa mirror-tile and BOMEI PACK foil-tape product screenshots, 0.04-inch mirror-thickness requirement, and reported 77-degree-C `Cup` trial at 400 mm / 110 W.
 - Local construction references: `ThermoDynamicsHeatCollectionBowl.scad`, `ThermoDynamicsHeatCollectionCup.scad`, and `ThermoDynamicsCupRiser15mm.scad`.

@@ -12,6 +12,19 @@ wrap_rim_extra_width = 4;
 wrap_clearance_above_mirror = 2;
 wrap_rim_shell_overlap = 2.4;
 minimum_wrap_cup_clearance = 10;
+wrap_glass_skirt_height = 15;
+
+// Box dimensions are OUTSIDE dimensions. Re-export when wall thickness changes.
+box_outer_width = 11 * 25.4;
+box_wall_thickness = 25.4;
+box_outer_height = 175;
+box_floor_thickness = 25.4;
+box_bowl_clearance = 2;
+box_lid_thickness = 3.2;
+box_skirt_depth = 6;
+box_skirt_wall = 2.4;
+box_skirt_clearance = 0.5;
+show_box_preview = false;
 
 // Provisional INTERNAL cup measurements; replace with the actual cup.
 cup_inner_bottom_diameter = 50;
@@ -87,6 +100,21 @@ function backing_point(r, thickness) =
         mirror_z(r) - thickness / normal_length
     ];
 
+function profile_radius_at_coordinate(
+    value, thickness, coordinate,
+    low = floor_radius, high = aperture_radius, iterations = 45
+) =
+    iterations == 0
+    ? (low + high) / 2
+    : let(mid = (low + high) / 2)
+        backing_point(mid, thickness)[coordinate] < value
+        ? profile_radius_at_coordinate(
+            value, thickness, coordinate, mid, high, iterations - 1
+        )
+        : profile_radius_at_coordinate(
+            value, thickness, coordinate, low, mid, iterations - 1
+        );
+
 profile_steps =
     ceil((aperture_radius - floor_radius) / profile_step);
 
@@ -103,10 +131,37 @@ lined_rim_height = mirror_z(aperture_radius);
 printed_outer_diameter = 2 * outer_rim[0];
 wrap_rim_outer_radius = outer_rim[0] + wrap_rim_extra_width;
 wrap_support_height = lined_rim_height + wrap_clearance_above_mirror;
+finished_wrap_height = wrap_support_height + lining_thickness;
 wrap_rim_bottom = mounting_rim[1] - wrap_rim_shell_overlap;
+wrap_collar_bottom_z = wrap_support_height - wrap_glass_skirt_height;
+wrap_collar_inner_radius = wrap_rim_outer_radius - abs_wall_thickness;
 overall_print_diameter = 2 * wrap_rim_outer_radius;
 assembled_height =
-    max(wrap_support_height, floor_thickness + cup_outer_height);
+    max(finished_wrap_height, floor_thickness + cup_outer_height);
+
+box_inner_width = box_outer_width - 2 * box_wall_thickness;
+box_fit_radius = box_inner_width / 2 - box_bowl_clearance;
+box_seat_radius_parameter = profile_radius_at_coordinate(
+    box_fit_radius, lining_thickness + abs_wall_thickness, 0
+);
+box_seat_z = backing_point(
+    box_seat_radius_parameter, lining_thickness + abs_wall_thickness
+)[1];
+box_lid_top_z = box_seat_z + box_lid_thickness;
+box_lid_hole_parameter = profile_radius_at_coordinate(
+    box_lid_top_z, lining_thickness, 1
+);
+box_lid_hole_radius =
+    backing_point(box_lid_hole_parameter, lining_thickness)[0];
+box_skirt_outer_width = box_inner_width - 2 * box_skirt_clearance;
+box_skirt_inner_width = box_skirt_outer_width - 2 * box_skirt_wall;
+box_seat_mounting_radius = backing_point(
+    profile_radius_at_coordinate(box_seat_z, lining_thickness, 1),
+    lining_thickness
+)[0];
+collector_elevation = box_outer_height - box_seat_z;
+box_assembly_height = collector_elevation + assembled_height;
+overall_print_width = max(overall_print_diameter, box_outer_width);
 
 assert(water_volume_ml > 0
         && cup_inner_height > 0
@@ -138,15 +193,40 @@ assert(wrap_rim_extra_width > 0
         && wrap_rim_shell_overlap > 0
         && wrap_rim_bottom > 0,
     "The wrap rim needs positive width and overlap with the shell.");
+assert(wrap_glass_skirt_height > 0
+        && wrap_collar_bottom_z < wrap_rim_bottom
+        && wrap_collar_bottom_z > box_lid_top_z,
+    "The smooth rim collar must extend below the flange and stay above the box seating lid.");
+assert(wrap_collar_inner_radius > outer_rim[0],
+    "The rim collar must stay outside the bowl and mirror mounting cavity.");
 assert(minimum_wrap_cup_clearance >= 0
         && wrap_support_height
             >= floor_thickness + cup_outer_height
                 + minimum_wrap_cup_clearance,
     "The wrap would be too close to the cup: revise aperture or cup geometry.");
-assert(overall_print_diameter <= assembly_dimension_target
+assert(box_wall_thickness > 0
+        && box_floor_thickness > 0
+        && box_bowl_clearance > 0
+        && box_lid_thickness > 0
+        && box_skirt_depth > 0
+        && box_skirt_wall > 0
+        && box_skirt_clearance > 0,
+    "Box walls, lid, skirt, and fitting clearances must be positive.");
+assert(box_fit_radius > outer_start[0]
+        && box_fit_radius < outer_rim[0],
+    "The box opening must accept the lower bowl but seat below its upper rim.");
+assert(box_seat_z > box_skirt_depth
+        && box_lid_top_z < mounting_rim[1],
+    "The box seat and skirt must remain below the optical rim.");
+assert(box_skirt_inner_width / 2 > box_seat_mounting_radius,
+    "The locating skirt must not enter the mirror mounting cavity.");
+assert(collector_elevation >= box_floor_thickness + box_bowl_clearance,
+    "The bowl bottom must clear the inside floor of the box.");
+assert(overall_print_width <= assembly_dimension_target
         && assembled_height <= assembly_dimension_target
+        && box_assembly_height <= assembly_dimension_target
         && assembly_dimension_target <= 300,
-    "The printed collector and cup must fit inside the event envelope.");
+    "The printed collector, box, and cup must fit inside the event envelope.");
 assert(abs(virtual_vertex_z + focal_length - focus_z) < 0.0001,
     "The nominal focus must be at the water's mid-depth.");
 
@@ -169,8 +249,45 @@ module collector() {
         ));
 }
 
+module box_seating_lid() {
+    difference() {
+        translate([
+            -box_outer_width / 2,
+            -box_outer_width / 2,
+            box_seat_z
+        ])
+            cube([box_outer_width, box_outer_width, box_lid_thickness]);
+        translate([0, 0, box_seat_z - 1])
+            cylinder(h = box_lid_thickness + 2, r = box_lid_hole_radius);
+    }
+
+    difference() {
+        translate([
+            -box_skirt_outer_width / 2,
+            -box_skirt_outer_width / 2,
+            box_seat_z - box_skirt_depth
+        ])
+            cube([
+                box_skirt_outer_width,
+                box_skirt_outer_width,
+                box_skirt_depth + box_lid_thickness / 2
+            ]);
+        translate([
+            -box_skirt_inner_width / 2,
+            -box_skirt_inner_width / 2,
+            box_seat_z - box_skirt_depth - 1
+        ])
+            cube([
+                box_skirt_inner_width,
+                box_skirt_inner_width,
+                box_skirt_depth + box_lid_thickness / 2 + 2
+            ]);
+    }
+}
+
 union() {
     collector();
+    box_seating_lid();
 
     difference() {
         translate([0, 0, wrap_rim_bottom])
@@ -184,7 +301,43 @@ union() {
                 r = aperture_radius
             );
     }
+
+    difference() {
+        translate([0, 0, wrap_collar_bottom_z])
+            cylinder(
+                h = wrap_rim_bottom + abs_wall_thickness
+                    - wrap_collar_bottom_z,
+                r = wrap_rim_outer_radius
+            );
+        translate([0, 0, wrap_collar_bottom_z - 1])
+            cylinder(
+                h = wrap_rim_bottom + abs_wall_thickness
+                    - wrap_collar_bottom_z + 2,
+                r = wrap_collar_inner_radius
+            );
+    }
 }
+
+if ($preview && show_box_preview)
+    %color([1, 0.6, 0.7])
+        translate([
+            -box_outer_width / 2,
+            -box_outer_width / 2,
+            box_seat_z - box_outer_height
+        ])
+            difference() {
+                cube([box_outer_width, box_outer_width, box_outer_height]);
+                translate([
+                    box_wall_thickness,
+                    box_wall_thickness,
+                    box_floor_thickness
+                ])
+                    cube([
+                        box_inner_width,
+                        box_inner_width,
+                        box_outer_height
+                    ]);
+            }
 
 if ($preview) {
     %color([0.75, 0.85, 1])
@@ -231,8 +384,25 @@ echo(str("Printed outer diameter with wrap rim: ",
 echo(str("Printed height / wrap support: ", wrap_support_height, " mm"));
 echo(str("Flat wrap bonding width: ",
     wrap_rim_outer_radius - aperture_radius, " mm"));
+echo(str("Smooth outer rim height / radial wall thickness: ",
+    wrap_glass_skirt_height, " / ", abs_wall_thickness, " mm"));
+echo("Rubber-band groove and retaining lip: none");
+echo(str("Installed film plane with rim glass / bedding: ",
+    finished_wrap_height, " mm"));
 echo(str("Wrap clearance above assumed cup top: ",
-    wrap_support_height - floor_thickness - cup_outer_height, " mm"));
+    finished_wrap_height - floor_thickness - cup_outer_height, " mm"));
 echo(str("Installed mirror rim height: ", lined_rim_height, " mm"));
 echo(str("Flat cup support diameter / height: ",
     flat_floor_diameter, " / ", floor_thickness, " mm"));
+echo(str("Box outside width / wall thickness: ",
+    box_outer_width, " / ", box_wall_thickness, " mm"));
+echo(str("Box clear inside width: ", box_inner_width, " mm"));
+echo(str("Box seating plane above collector bottom: ", box_seat_z, " mm"));
+echo(str("Wrap plane above box top: ",
+    finished_wrap_height - box_seat_z, " mm"));
+echo(str("Locating skirt outside width / depth: ",
+    box_skirt_outer_width, " / ", box_skirt_depth, " mm"));
+echo(str("Overall printed width with square lid: ",
+    overall_print_width, " mm"));
+echo(str("Assumed box outside height / complete assembly height: ",
+    box_outer_height, " / ", box_assembly_height, " mm"));
