@@ -2,17 +2,18 @@
 // The nominal focus assumes parallel axial rays; calibrate the actual lamp.
 
 clear_aperture_diameter = 250;
-flat_floor_diameter = 70;
+flat_floor_diameter = 78;
 floor_thickness = 4;
 abs_wall_thickness = 2.4;
-glass_tile_thickness = 0.04 * 25.4;
+reflective_film_thickness = 2 * 0.0254;
 additional_adhesive_thickness = 0.2;
-assembly_dimension_target = 296;
+assembly_dimension_target = 285;
+assembly_finish_allowance = 2;
 wrap_rim_extra_width = 4;
 wrap_clearance_above_mirror = 2;
 wrap_rim_shell_overlap = 2.4;
-minimum_wrap_cup_clearance = 10;
-wrap_glass_skirt_height = 15;
+minimum_wrap_cup_clearance = 5;
+wrap_lining_skirt_height = 15;
 
 // Box dimensions are OUTSIDE dimensions. Re-export when wall thickness changes.
 box_outer_width = 11 * 25.4;
@@ -20,6 +21,7 @@ box_wall_thickness = 25.4;
 box_outer_height = 175;
 box_floor_thickness = 25.4;
 box_bowl_clearance = 2;
+box_collar_clearance = 2;
 box_lid_thickness = 3.2;
 box_skirt_depth = 6;
 box_skirt_wall = 2.4;
@@ -35,8 +37,8 @@ cup_outer_height = 101.6;
 maximum_cup_base_diameter = 60;
 water_volume_ml = 100;
 
-profile_step = 0.5;
-$fn = 240;
+profile_step = 0.25;
+$fn = 360;
 
 cup_bottom_radius = cup_inner_bottom_diameter / 2;
 cup_taper =
@@ -72,7 +74,7 @@ water_surface_z =
 floor_radius = flat_floor_diameter / 2;
 aperture_radius = clear_aperture_diameter / 2;
 lining_thickness =
-    glass_tile_thickness + additional_adhesive_thickness;
+    reflective_film_thickness + additional_adhesive_thickness;
 
 // Truncate the parabola at the flat floor; its virtual vertex is below it.
 focal_length =
@@ -133,7 +135,7 @@ wrap_rim_outer_radius = outer_rim[0] + wrap_rim_extra_width;
 wrap_support_height = lined_rim_height + wrap_clearance_above_mirror;
 finished_wrap_height = wrap_support_height + lining_thickness;
 wrap_rim_bottom = mounting_rim[1] - wrap_rim_shell_overlap;
-wrap_collar_bottom_z = wrap_support_height - wrap_glass_skirt_height;
+wrap_collar_bottom_z = wrap_support_height - wrap_lining_skirt_height;
 wrap_collar_inner_radius = wrap_rim_outer_radius - abs_wall_thickness;
 overall_print_diameter = 2 * wrap_rim_outer_radius;
 assembled_height =
@@ -141,12 +143,18 @@ assembled_height =
 
 box_inner_width = box_outer_width - 2 * box_wall_thickness;
 box_fit_radius = box_inner_width / 2 - box_bowl_clearance;
-box_seat_radius_parameter = profile_radius_at_coordinate(
-    box_fit_radius, lining_thickness + abs_wall_thickness, 0
+box_fit_seat_radius_parameter = profile_radius_at_coordinate(
+    min(box_fit_radius, outer_rim[0]),
+    lining_thickness + abs_wall_thickness, 0
 );
-box_seat_z = backing_point(
-    box_seat_radius_parameter, lining_thickness + abs_wall_thickness
+box_fit_seat_z = backing_point(
+    box_fit_seat_radius_parameter, lining_thickness + abs_wall_thickness
 )[1];
+// Thin walls may admit the whole bowl; stop before the rim collar hits the lid.
+box_seat_z = min(
+    box_fit_seat_z,
+    wrap_collar_bottom_z - box_lid_thickness - box_collar_clearance
+);
 box_lid_top_z = box_seat_z + box_lid_thickness;
 box_lid_hole_parameter = profile_radius_at_coordinate(
     box_lid_top_z, lining_thickness, 1
@@ -162,6 +170,9 @@ box_seat_mounting_radius = backing_point(
 collector_elevation = box_outer_height - box_seat_z;
 box_assembly_height = collector_elevation + assembled_height;
 overall_print_width = max(overall_print_diameter, box_outer_width);
+overall_finished_width = max(
+    overall_print_diameter + 2 * lining_thickness, box_outer_width
+);
 
 assert(water_volume_ml > 0
         && cup_inner_height > 0
@@ -183,7 +194,7 @@ assert(clear_aperture_diameter > flat_floor_diameter
     "The aperture must surround the flat floor.");
 assert(floor_thickness > 0
         && abs_wall_thickness > 0
-        && glass_tile_thickness > 0
+        && reflective_film_thickness > 0
         && additional_adhesive_thickness >= 0,
     "Structural and lining thicknesses must be valid.");
 assert(outer_start[1] > 0,
@@ -193,9 +204,9 @@ assert(wrap_rim_extra_width > 0
         && wrap_rim_shell_overlap > 0
         && wrap_rim_bottom > 0,
     "The wrap rim needs positive width and overlap with the shell.");
-assert(wrap_glass_skirt_height > 0
+assert(wrap_lining_skirt_height > 0
         && wrap_collar_bottom_z < wrap_rim_bottom
-        && wrap_collar_bottom_z > box_lid_top_z,
+        && wrap_collar_bottom_z >= box_lid_top_z + box_collar_clearance - 0.0001,
     "The smooth rim collar must extend below the flange and stay above the box seating lid.");
 assert(wrap_collar_inner_radius > outer_rim[0],
     "The rim collar must stay outside the bowl and mirror mounting cavity.");
@@ -207,14 +218,14 @@ assert(minimum_wrap_cup_clearance >= 0
 assert(box_wall_thickness > 0
         && box_floor_thickness > 0
         && box_bowl_clearance > 0
+        && box_collar_clearance > 0
         && box_lid_thickness > 0
         && box_skirt_depth > 0
         && box_skirt_wall > 0
         && box_skirt_clearance > 0,
     "Box walls, lid, skirt, and fitting clearances must be positive.");
-assert(box_fit_radius > outer_start[0]
-        && box_fit_radius < outer_rim[0],
-    "The box opening must accept the lower bowl but seat below its upper rim.");
+assert(box_fit_radius > outer_start[0],
+    "The box opening must accept the lower bowl with the selected clearance.");
 assert(box_seat_z > box_skirt_depth
         && box_lid_top_z < mounting_rim[1],
     "The box seat and skirt must remain below the optical rim.");
@@ -222,11 +233,15 @@ assert(box_skirt_inner_width / 2 > box_seat_mounting_radius,
     "The locating skirt must not enter the mirror mounting cavity.");
 assert(collector_elevation >= box_floor_thickness + box_bowl_clearance,
     "The bowl bottom must clear the inside floor of the box.");
-assert(overall_print_width <= assembly_dimension_target
-        && assembled_height <= assembly_dimension_target
-        && box_assembly_height <= assembly_dimension_target
+assert(assembly_finish_allowance >= 0
+        && overall_finished_width + 2 * assembly_finish_allowance
+            <= assembly_dimension_target
+        && assembled_height + 2 * assembly_finish_allowance
+            <= assembly_dimension_target
+        && box_assembly_height + 2 * assembly_finish_allowance
+            <= assembly_dimension_target
         && assembly_dimension_target <= 300,
-    "The printed collector, box, and cup must fit inside the event envelope.");
+    "The lined collector, box, cup, and finish allowance must fit inside the assembly target; do not scale the reflector to fit.");
 assert(abs(virtual_vertex_z + focal_length - focus_z) < 0.0001,
     "The nominal focus must be at the water's mid-depth.");
 
@@ -376,7 +391,7 @@ echo(str("Nominal focus above collector bottom: ", focus_z, " mm"));
 echo(str("Parabola focal length from virtual vertex: ", focal_length, " mm"));
 echo(str("Installed clear aperture: ", clear_aperture_diameter, " mm"));
 echo(str("Mirror / extra adhesive thickness: ",
-    glass_tile_thickness, " / ", additional_adhesive_thickness, " mm"));
+    reflective_film_thickness, " / ", additional_adhesive_thickness, " mm"));
 echo(str("Shell outer diameter without wrap rim: ",
     printed_outer_diameter, " mm"));
 echo(str("Printed outer diameter with wrap rim: ",
@@ -385,9 +400,9 @@ echo(str("Printed height / wrap support: ", wrap_support_height, " mm"));
 echo(str("Flat wrap bonding width: ",
     wrap_rim_outer_radius - aperture_radius, " mm"));
 echo(str("Smooth outer rim height / radial wall thickness: ",
-    wrap_glass_skirt_height, " / ", abs_wall_thickness, " mm"));
+    wrap_lining_skirt_height, " / ", abs_wall_thickness, " mm"));
 echo("Rubber-band groove and retaining lip: none");
-echo(str("Installed film plane with rim glass / bedding: ",
+echo(str("Installed cover plane with rim Mylar / bedding: ",
     finished_wrap_height, " mm"));
 echo(str("Wrap clearance above assumed cup top: ",
     finished_wrap_height - floor_thickness - cup_outer_height, " mm"));
@@ -404,5 +419,8 @@ echo(str("Locating skirt outside width / depth: ",
     box_skirt_outer_width, " / ", box_skirt_depth, " mm"));
 echo(str("Overall printed width with square lid: ",
     overall_print_width, " mm"));
+echo(str("Finished width / assembly target / extra allowance per face: ",
+    overall_finished_width, " / ", assembly_dimension_target,
+    " / ", assembly_finish_allowance, " mm"));
 echo(str("Assumed box outside height / complete assembly height: ",
     box_outer_height, " / ", box_assembly_height, " mm"));
