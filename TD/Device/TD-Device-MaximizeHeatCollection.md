@@ -295,7 +295,7 @@ Define a measurable "wide enough" criterion: select the smallest aperture that a
 | BOMEI PACK aluminum foil tape | Screenshot selection/title: **6 in x 30 yd** (152.4 mm x 27.432 m). Image also shows a 3-inch roll; verify the delivered width. Label: **3.15 mil** thickness, approximately **0.080 mm**, with layer basis unconfirmed. | Use outside the ABS as a proposed reflective/sealing skin. The thickness label is not a verified adhesive-inclusive assembly thickness or temperature rating. |
 | Clear plastic food wrap | User-requested aperture cover; brand, polymer, thickness, and service-temperature limits not supplied. | Span the top opening only, supported by the flat rim. Do not wrap the whole device, touch the water, or assume visible clarity means infrared transparency. See section 6.7 for cup access and safety conditions. |
 | Bulk insulation, later | Not selected. | Foil tape alone is not substantial bulk insulation. Use only nonhazardous, heat-compatible material; no fiberglass, mineral wool, asbestos, prohibited commercial cooler/thermos, or vacuum device. Keep it outside useful light paths. |
-| Additional mirror adhesive, if needed | Not selected; 0.20 mm provisional bedding allowance. | Must be compatible with ABS and mirror backing, fully cured before use, and rated for measured service temperatures. Recalculate the offset if the installed thickness changes. |
+| Additional mirror adhesive, if needed | 3M 468MP transfer adhesive is the preferred candidate for trials on smooth ABS/mirror backing; compatibility and installed performance remain unverified. CAD retains the 0.20 mm provisional bedding allowance. | Compare with 3M VHB 5925 foam tape as described in section 10. Prepare and press the surfaces, allow bond-strength buildup before heating, and verify measured service temperatures. Recalculate the offset from the installed stack before changing CAD. |
 
 Earlier purchase link: [Amazon ASIN B0C6Q4Q8V2](https://www.amazon.com/dp/B0C6Q4Q8V2). The page could not be retrieved for independent product matching; the earlier screenshots described the superseded glass tiles and foil tape, not a verified Mylar product.
 
@@ -610,7 +610,7 @@ For illustration, if the measured final temperature is 80 degrees C, an exact pr
 
 **Success criterion:** demonstrate a safe, repeatable gain over the matched Cup baseline, submit a well-calibrated prediction on time, and protect the 50-point exam contribution. No aperture size, temperature target, or formula can guarantee first place because normalization depends on other teams' results.
 
-## 10. Design Q&A: wider aperture, lower focus, and larger air volume
+## 10. Design Q&A: optics, heat losses, and materials
 
 ### Q: The new opening is wider than the Cup's. Will it actually direct light to a lower focal point?
 
@@ -663,6 +663,55 @@ These are relative to each device's own cup support/bottom, not its absolute ins
 There is no fixed energy loss per centimeter of bowl depth. If both device bottoms stay at the same Testing Surface elevation, the new upper rim is actually closer to the bulb. Raising either device on a box changes its absolute lamp distance. The focal target's height and where rays strike the water are separate from aperture height.
 
 For illustration only, free-space irradiance from an ideal point source varies as `1/distance^2`; moving a surface farther away from 28 to 29 cm would reduce that irradiance by `1 - (28/29)^2`, approximately **6.8%**. This does not predict captured power for the actual lamp reflector, extended bulb, different apertures, or reflected rays inside the bowl. A measured beam profile or representative optical/thermal trials are needed.
+
+### Q: Is Stickyart self-adhesive mirror sheet better than the 2 mil Mylar claiming 95% reflection?
+
+**A:** There is no verified evidence that it reflects more useful lamp energy. The retrieved listing for [Stickyart ASIN B09NFFLQR8](https://www.amazon.com/dp/B09NFFLQR8) describes a flexible, self-adhesive PET mirror sheet for decoration/crafts, but supplies no measured reflectance in the information available. The direct Amazon page could not be fetched; the description came from indexed listing information.
+
+Mylar is also polyester/PET film. The reflective coating, exposed surface, wavelength, and installed smoothness matter more than the name or film thickness alone. The selected Mylar's **95% claim is user-supplied and unverified**: without a wavelength range and test method, it does not establish performance under this heat lamp. Total reflected energy also differs from **specular reflection into the useful water region**; a bright but wrinkled or scattering sheet can be a poor focusing reflector.
+
+Keep the 2 mil metallized Mylar as the current prototype choice, not a proven optical winner. Stickyart's demonstrated product feature is its adhesive backing, not superior reflectivity. Neither sheet eliminates the need for narrow gores on the doubly curved bowl (section 6.3). Compare actual water-temperature gain under matched conditions.
+
+Visible mirror quality does not establish thermal-infrared reflectance or low emissivity. For insulation, check those properties separately. A reflective face must face an air space to act as a radiant barrier; bonding its back to ABS does not prevent conduction into the backing. In this collector, the exposed inward face borders the optical cavity, so an air gap behind the lining is not required merely for optical reflection.
+
+### Q: Is 3M 468MP better than the 3M VHB 5925 foam tape for attaching the reflective sheet?
+
+**A:** For a lightweight film on smooth, compatible surfaces, **468MP is the preferred candidate for trials**, not a guaranteed bond. It is a thin adhesive transfer layer without a foam carrier, suited to keeping the lining close to the intended profile. 5925 is conformable foam tape, useful for accommodating uneven surfaces but adding a thicker, compressible layer.
+
+| Property | 3M 468MP | 3M VHB 5925 |
+| --- | --- | --- |
+| Construction | Acrylic transfer adhesive; approximately 5 mil / 0.13 mm without release liner | Acrylic foam tape |
+| Published longer-term temperature resistance | **149 degrees C / 300 degrees F** under the manufacturer's stated conditions | **93 degrees C / 200 degrees F** under the manufacturer's stated conditions |
+| Main limitation here | Needs smooth, compatible surfaces; follows print texture rather than leveling it | Added thickness/compression can alter the reflecting profile; hot-load creep still needs testing |
+
+These are manufacturer test ratings, **not guaranteed holding temperatures for the assembled device**. They do not raise the service limits of the ABS, PET/coating, supplied cup, or XPS. 468MP is intended for metals and high-surface-energy plastics; verify the exact ABS surface and mirror backing. Do not assume reliable bonding to polyethylene, polypropylene, silicone, or a rough/contaminated surface.
+
+Do not stack 468MP onto Stickyart's existing adhesive expecting to improve its heat rating: the original adhesive remains a possible failure layer. Test the complete actual material stack.
+
+### Q: Why can double-sided tape release in summer heat, as with a dashcam?
+
+**A:** A common mechanism is **heat-induced adhesive creep under sustained load**, especially when leverage places an edge in peel. This is not necessarily complete loss of tack or melting. Surface contamination, poor initial contact, incompatible plastics, aging, and product authenticity can also affect the bond; the reported dashcam experience does not identify a specific failure cause or establish that 5925 failed.
+
+The reflective sheet has much less suspended weight than a dashcam, but curved film can spring back and peel its edges. Check for edge lift, sliding, bubbles, wrinkles, and coating separation after repeated representative heating/cooling cycles. A passing adhesive rating alone does not establish device reliability.
+
+### Q: How should 468MP be installed, and does it change the mirror-thickness allowance?
+
+**A:** Make a small trial bond on the actual ABS and film backing first. Clean and dry both surfaces using a method compatible with their suppliers' instructions; avoid solvents that attack ABS or the mirror coating. Apply near room temperature (3M gives an ideal range of approximately **16-38 degrees C**), press firmly and uniformly, and allow **24-72 hours of room-temperature dwell before initial heated trials**, following the current manufacturer's instructions. This is pressure-sensitive adhesive bond-strength buildup, not a chemical cure.
+
+Remove the release liner; it is not part of the installed stack. Use a single even adhesive layer without ridges or overlaps, keep the reflecting face clean, and follow section 6.3's gore layout. Do not use the adhesive as a substitute for smoothing the printed mounting surface.
+
+Nominal 2 mil Mylar plus approximately 0.13 mm 468MP is about **0.18 mm**, compared with the current CAD allowance of **0.2508 mm** (0.0508 mm film plus 0.20 mm bedding). These are nominal values, not an installed measurement. **No CAD allowance is changed by this Q&A**: measure the bonded stack and update `additional_adhesive_thickness` and exports if required. Test progressively under supervision; stop for odor, distortion, slipping, or delamination as required by section 6.5.
+
+### Q: Can I prototype with two connected cutouts instead of assembling 32 loose petals?
+
+**A:** Yes. These separate quick-prototype templates use **two connected panels, each with six wide fingers** (12 total). Cut five relief notches per panel, stopping at the marked optical rim; retain the **3 mm outer handling band** so the fingers stay connected. The broader fingers are an approximate fit and may wrinkle, gap, or overlap more than the original 32-petal lining. They are for fast construction trials, not a demonstrated optical improvement.
+
+- [Heat Collection Cup: two-panel prototype PDF](ThermoDynamicsHeatCollectionCup-Mylar-Prototype-TwoPanels-Letter.pdf).
+- [Parabolic Mirror Collector: two-panel prototype PDF](ThermoDynamicsParabolicMirrorCollector-Mylar-Prototype-TwoPanels-Letter.pdf).
+
+Each PDF has **five US Letter landscape pages**: one instruction/overview page, two full-size paper tiles for panel A, and two for panel B. Print every page once at **100% / Actual Size**, not Fit/Shrink. Check the 100 mm ruler, join each pair of paper tiles using the registration crosses and **10 mm duplicated overlap**, then trace onto the film backing.
+
+Dry-fit paper first. Keep the connecting band outside the optical opening and loose while attaching the fingers inward; snip/trim its outer edge locally if it pulls the film out of shape. Fully cutting through the band separates the fingers. These prototype patterns omit the original 15 mm exterior wrap tabs; secure the narrow band with compatible adhesive/tape without obstructing the aperture. Keep the cup floor/well unlined. The original 32-petal PDFs and all CAD dimensions remain unchanged.
 
 ## 11. Eleven-inch XPS support box and integrated seating lid
 
@@ -745,4 +794,7 @@ The lid/skirt and rim collar stay outside the mirror mounting cavity, so they do
 - [FOAMULAR NGX 150 product data sheet](https://mcprod.idi-insulation.com/media/pdfresources/1004637_data_sheet.pdf): approximately 74-degree-C maximum service temperature; verify the exact selected board and current manufacturer documentation.
 - User-supplied "Clamp Lamp with Reflector" dimension image, product number 0151: reference fixture dimensions only; manufacturer/model and electrical rating not independently verified.
 - User-selected 2 mil Mylar; exact product/coating remains unverified. Earlier Vehipa glass-tile plan and 0.04-inch thickness are superseded. BOMEI PACK foil-tape screenshots and the reported 77-degree-C `Cup` trial at 400 mm / 110 W remain user-supplied references.
+- [Stickyart flexible self-adhesive PET mirror sheet, ASIN B09NFFLQR8](https://www.amazon.com/dp/B09NFFLQR8): indexed listing description only; direct retrieval failed, and no measured reflectance was verified.
+- [3M 468MP technical data sheet](https://multimedia.3m.com/mws/media/2522783O/3m-adhesive-transfer-tape-468mp.pdf): transfer adhesive, surface compatibility, application temperature, and qualified temperature-resistance data. User-supplied purchase screenshot identifies a 4 in x 5 yd roll; delivered material/authenticity not independently verified.
+- [3M VHB 5925 product information](https://www.3m.com/3M/en_US/p/d/b40072038/): acrylic foam construction and qualified temperature-resistance data. User-supplied purchase screenshot identifies 1/2 in x 18 ft rolls; delivered material/authenticity not independently verified.
 - Local construction references: `ThermoDynamicsHeatCollectionBowl.scad`, `ThermoDynamicsHeatCollectionCup.scad`, and `ThermoDynamicsCupRiser15mm.scad`.
