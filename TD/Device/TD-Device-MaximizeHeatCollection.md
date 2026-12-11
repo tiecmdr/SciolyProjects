@@ -1,5 +1,11 @@
 # TD Device Design: Maximize Heat Collection
 
+**Current build: section 12.** The collector now uses a finite-source ellipsoid,
+with **10 mm more cup-relative depth**, not the previous 250 mm parallel-ray
+parabola. Sections 6-7 and 10-11 retain the earlier prototype analysis and
+dimensions for comparison; their old collector dimensions/templates are
+superseded by section 12. The Cup remains unchanged.
+
 ## 1. Requirements: 2027 Science Olympiad Division B Thermodynamics
 
 **Primary source:** `Science_Olympiad_Div_B_Rules_2027.pdf`, Thermodynamics B, printed pages B56-B58 (PDF pages 61-63), supplied at `C:\Users\junykim\OneDrive\ObsidianValut\ScienceOlympiad\General Information`.
@@ -68,9 +74,9 @@ Measure the installed bulb-bottom position, lamp-rim position, and lowest surrou
 
 Maximize repeatable water temperature gain while preserving accurate final-temperature prediction, safe cup handling, and rule compliance.
 
-Use a passive, upward-opening reflector around a removable, unmodified cup, with a flat circular cup floor. The current prototype uses a **parabolic reflecting-surface envelope**, ABS construction, **2 mil metallized Mylar**, and a flat rim supporting clear food wrap **across the aperture only**. Mylar replaces the earlier fragmented-glass plan. Section 11 defines the integrated support-box lid and skirt.
+Use a passive, upward-opening reflector around a removable, unmodified cup, with a flat circular cup floor. The revised prototype uses a **finite-source ellipsoidal reflecting surface**, ABS construction, the existing Mylar/bedding allowance, and a flat rim supporting clear food wrap **across the aperture only**. The historical `ThermoDynamicsParabolicMirrorCollector` filenames are retained. Section 12 defines the current geometry and the limitations of modeling the bulb plus metal lamp reflector.
 
-The existing ellipsoidal designs remain unchanged as comparison baselines. **A parabola focuses parallel axial rays, not all rays from a nearby lamp.** An ideal ellipsoid instead redirects rays between two point foci; neither idealization completely describes an extended bulb inside a lamp reflector or transmission through a plastic cup. Section 6 defines the requested parabolic prototype, its nominal focus, and the limits of the available evidence.
+The existing Cup and Bowl designs remain unchanged as comparison baselines. **A parabola focuses parallel axial rays, not all rays from a nearby lamp.** An ideal ellipsoid instead redirects rays between two point foci; neither idealization completely describes an extended bulb inside a lamp reflector or transmission through a plastic cup. The revised shape is a direct-bulb correction checked against illustrative bulb-plus-reflector scenarios, not an exact reconstruction of the fixture.
 
 **Reported benchmark:** The user reports that the existing `Cup` device reaches **77 degrees C** with a **110 W bulb at 400 mm bulb height**. This is a reported observation, not an independently reproduced result. Initial water temperature, heating duration, actual cup geometry, device elevation, ambient conditions, and measurement delay were not supplied. The new design's goal is to exceed that result under matched conditions; no calculated or measured improvement is claimed yet.
 
@@ -161,7 +167,7 @@ Treat source height, cup geometry, reflector finish, alignment, thermal mass, an
 
 For each trial, record configuration, cup dimensions, 100 mL fill, bulb model/wattage, bulb-bottom height, room temperature, starting water temperature, heating duration, final water temperature, removal/measurement delay, temperature gain, and prediction error.
 
-## 6. New parabolic 2 mil Mylar prototype
+## 6. Earlier parabolic 2 mil Mylar prototype (superseded dimensions)
 
 ### 6.1 Cup fill level and target height
 
@@ -713,7 +719,7 @@ Each PDF has **five US Letter landscape pages**: one instruction/overview page, 
 
 Dry-fit paper first. Keep the connecting band outside the optical opening and loose while attaching the fingers inward; snip/trim its outer edge locally if it pulls the film out of shape. Fully cutting through the band separates the fingers. These prototype patterns omit the original 15 mm exterior wrap tabs; secure the narrow band with compatible adhesive/tape without obstructing the aperture. Keep the cup floor/well unlined. The original 32-petal PDFs and all CAD dimensions remain unchanged.
 
-## 11. Eleven-inch XPS support box and integrated seating lid
+## 11. Earlier support-box fit (dimensions superseded by section 12)
 
 ### 11.1 Outside dimensions and fit
 
@@ -785,6 +791,228 @@ The additional lid and collar mass is outside the optical cavity and will not ne
 **This is a mechanical fit design, not approval of XPS near the heat source.** Keep XPS out of the optical cavity and away from direct lamp exposure, but do not assume the lid alone guarantees adequate thermal shielding. FOAMULAR NGX's published maximum service temperature is approximately **74 degrees C**. Measure the foam/ABS contact temperatures and respect the exact board's service rating with an appropriate margin; the foam's hot-side temperature is not established by the water temperature. Foil tape alone is not a conductive thermal break, and fiberglass-backed heat-shield tape remains prohibited. Do not perform powered testing until the selected materials and shielding arrangement are suitable.
 
 The lid/skirt and rim collar stay outside the mirror mounting cavity, so they do not change its air volume; rim-top Mylar/bedding is included in section 7.3. Air in the surrounding support box is a separate thermal compartment, and total thermal behavior and prediction calibration can change. Select box height by safe, representative lamp testing, not by automatically filling the size allowance.
+
+## 12. Revised bulb-plus-reflector design and 10 mm deeper cover
+
+### 12.1 Matched trial and likely causes
+
+The latest reported trial starts both devices at 18.2 degrees C: the Cup
+finishes at 50.0 degrees C and the old Collector at 43.5 degrees C. The exact
+gains are **31.8 and 25.3 degrees C**, respectively, not 32 and 26.5. The
+Collector trails by **6.5 degrees C**, or **20.4% of the Cup's gain**. For 100 g
+of water this represents approximately 2,717 J less accumulated water energy,
+equivalent to 4.53 W over 10 minutes or 3.02 W over 15 minutes. Heating duration
+was not supplied for this particular comparison.
+
+The strongest geometric difference is the incident-ray assumption. The Cup
+already uses a nearby-source ellipsoid; the previous Collector used a true
+parallel-ray parabola. A nearby incandescent bulb produces divergent direct
+rays. Its metal lamp reflector contributes a separate distribution of
+redirected rays, not necessarily parallel and not all apparently originating
+at the filament. A larger opening does not correct the wrong wall slopes.
+Some old outer-ring paths miss the water even after reflection.
+
+Dry upper-cup interception alone is not proof of wasted energy: the supplied
+cup is clear, and a ray can pass through its dry wall and then enter the water
+surface. The geometric comparison therefore checks entry into the water
+volume, not merely an axis crossing or a first dry-wall hit. Actual cup/water
+refraction, wavelength-dependent absorption and reflection remain unmodeled.
+
+Other plausible contributors are different installed water-to-lamp distances,
+lining wrinkles/seams, hot ABS/adhesive mass, cover transmission/condensation,
+and continuous air/evaporation losses. Equal Mylar layer count controls neither
+surface accuracy nor all these losses. The initial air inventory alone is too
+small to explain the observed gap (section 7). The matched trial supports
+changing the optical assumption, but does not uniquely separate these causes.
+
+There is also a substantial structural difference: the existing Cup STL has
+about **279.0 cm3 of solid material / 290 g ABS**, versus the old default
+Collector's approximately **377.1 cm3 / 392 g** (using 1.04 g/cm3). Before the
+rim-gap fill in section 12.6, the revised default Collector was approximately
+**375.2 cm3 / 390 g** because the square lid offsets much of the smaller bowl's
+material saving. The solid rim backing adds further material. Do not claim
+these revisions solve the solid-thermal-mass disadvantage. As a scale example
+only, 100 g extra ABS warming 20 degrees C with an assumed specific heat of
+1.3 J/(g*K) stores 2,600 J, comparable to the reported water-energy deficit.
+The actual participating mass, specific heat and component temperature
+changes are unknown; this is not attribution of the measured loss to ABS.
+
+### 12.2 Rulebook and actual lamp interpretation
+
+The original supplied rulebook was reread at PDF pages 61-63, printed B56-B58:
+rule 4.a requires a downward-facing clamp lamp with metal reflector and an
+untinted 100-125 W heat bulb, excluding LED, halogen and ceramic; rule 4.c
+measures height to the **bottommost bulb point above the Testing Surface**.
+The height ranges are 400-500 mm in 50 mm steps at Regionals, 400-550 mm in
+50 mm steps at States, and 400-650 mm in 10 mm steps at Nationals. No rule
+asserts a parallel beam or specifies the metal reflector's optical profile.
+
+The supplied bulb screenshot identifies a Sylvania A21 E26, nominal 116 W,
+130 V incandescent traffic/rough-service listing. Its physical filament size,
+filament-to-glass-tip offset, installed electrical power and suitability as the
+supervisor's required heat bulb are not established by that listing alone.
+The fixture image gives an 8.5-inch / 215.9 mm mouth and a 4.25-inch / 107.95 mm
+dimension; it does not supply an internal optical cross-section, filament
+position, beam map, spectral reflectance or collimation specification.
+
+The CAD therefore exposes `bulb_bottom_above_table = 400` and a **provisional**
+`filament_above_bulb_bottom = 30`, both in mm. It solves the source height
+relative to the installed collector using the box height and its box-specific
+seating plane. Do not equate 400 mm above the table with 400 mm above the cup
+or collector bottom. Measure the actual offset before adopting a lamp-specific
+setting. Changing a CAD setting requires re-exporting the mesh and templates;
+the existing print does not refocus when the competition height changes.
+
+### 12.3 Shape, depth and unchanged water-relative target
+
+The reflecting profile is now the lower branch of a finite-source ellipsoid:
+
+```text
+S = nominal filament height above collector bottom
+F = cup support + internal floor allowance + water_depth/2
+a = (distance from lower mirror edge to F
+     + distance from lower mirror edge to S) / 2
+c = (S - F) / 2
+b = sqrt(a^2 - c^2)
+z_center = (S + F) / 2
+z(r) = z_center - a*sqrt(1 - (r/b)^2)
+```
+
+The aperture is derived at the requested rim height instead of forcing the
+old 250 mm opening onto a finite-source curve. The shell still uses the local
+normal offset for the actual lining/bedding allowance.
+
+| Parameter | Previous Collector | Revised, 1-inch walls | Revised, 1.5-inch walls |
+| --- | --- | --- | --- |
+| Clear optical aperture | 250 mm | **209.337 mm** | **207.989 mm** |
+| Mirror depth above cup support | 105.692 mm | **115.692 mm** | **115.692 mm** |
+| Reflecting rim above print bottom | 109.692 mm | **119.692 mm** | **119.692 mm** |
+| Printed cover-support plane | 111.692 mm | **121.692 mm** | **121.692 mm** |
+| Nominal finished cover plane | 111.943 mm | **121.943 mm** | **121.943 mm** |
+| Finished cover above assumed cup top | 6.343 mm | **16.343 mm** | **16.343 mm** |
+| Flat cup support diameter / height | 78 / 4 mm | **Unchanged** | **Unchanged** |
+| Assumed 100 mL water surface above print bottom | 46.926 mm | **Unchanged** | **Unchanged** |
+| Target above support / print bottom | 21.963 / 25.963 mm | **Unchanged** | **Unchanged** |
+| Bare circular outside rim diameter | 262.677 mm | **222.519 mm** | **221.181 mm** |
+| Square lid / overall print footprint | 279.4 mm square | **Unchanged** | **Unchanged** |
+| Box seating plane above print bottom | 81.957 / 62.215 mm | **101.492 mm** | **91.982 mm** |
+| Finished assembly height with 175 mm box | 204.986 / 224.728 mm | **195.451 mm** | **204.961 mm** |
+| Curved lining area | Approximately 748 cm2 | **674.4 cm2** | **670.7 cm2** |
+| Printed solid volume / estimated ABS mass, before rim-gap fill | 377.1 cm3 / 392 g, default | **375.2 cm3 / 390 g** | **379.2 cm3 / 394 g** |
+
+Thus the requested **10 mm depth increase raises the cover relative to the cup,
+not the water or its target**. The box seating plane changes too: the complete
+device need not become 10 mm taller above the table. Both meshes are
+279.4 x 279.4 x 121.692 mm. Include the same finish reserve and verify the
+entire assembly, not merely the mesh, against the 300 mm rule limit.
+
+Do not add a cup riser to compensate for the new rim. That would move the
+water away from its intended target. These are nominal clearances for the
+assumed 101.6 mm-tall cup, not a guarantee against film sag or every cup size.
+Retain the hot-sag/access checks and preinstalled passive slit arrangement
+from section 6.7; the extra clearance does not make a sealed sheet accessible
+or permit later manual cover adjustment.
+
+### 12.4 Checks against the bulb AND lamp reflector
+
+An ideal axial-source check confirms that reflected rays on the revised
+analytical curve aim at the unchanged water midpoint. This is only the
+direct-source component, not a model of the whole lamp.
+
+A separate deterministic 3D ray comparison used an extended emitter
+(illustrative 8 mm radius, 10 mm height), direct radiation, and one reflection
+from a downward-opening **assumed** metal paraboloid with a 215.9 mm mouth.
+It varied reflector depth between 80 and 107.95 mm, filament position between
+35 and 75 mm below the reflector vertex, and legal bulb-bottom heights
+400, 500 and 650 mm. It traced up to three subsequent collector reflections
+and tested intersection with the 100 mL water frustum. Assumed lamp/Mylar
+reflectances were 0.85/0.95, not measured product specifications. Both designs
+used their own installed elevations on the same 175 mm-tall box.
+
+At 400 mm bulb-bottom height, illustrative revised/old geometric water-entry
+ratios were:
+
+| Assumed reflector depth / filament drop below vertex | Revised / old |
+| --- | --- |
+| 80 / 35 mm | **0.90** |
+| 80 / 55 mm | **1.12** |
+| 107.95 / 35 mm | **1.02** |
+| 107.95 / 55 mm | **1.88** |
+| 107.95 / 75 mm | **2.09** |
+
+These are **sensitivity examples, not predicted temperature gains**, and are
+not all favorable. The reduced collector can lose to the old parabola when
+the fixture redirects much of its light into a nearly axial field. Its
+advantage is much stronger for divergent fields, consistent with the reason
+the nearby-source Cup may be outperforming the old Collector. Actual
+reflector ribbing/scatter, spectral absorption, refraction, occlusion,
+heat transfer and cooling are not calibrated by this calculation.
+
+Consequently, a single ellipsoid cannot be claimed to optimally focus both
+the extended bulb and every reflector-returned ray. The revised design is a
+testable finite-source correction with more cover clearance, not proof it
+will beat the Cup. A measured beam/angular map or the fixture's real optical
+cross-section is needed before claiming a fixture-specific optimum.
+
+### 12.5 Current files and next physical comparison
+
+- `ThermoDynamicsParabolicMirrorCollector.scad`: revised editable source.
+- `ThermoDynamicsParabolicMirrorCollector.stl`: default 25.4 mm-wall box.
+- `ThermoDynamicsParabolicMirrorCollector-Box1p5in.stl`: 38.1 mm-wall box.
+- `ThermoDynamicsParabolicMirrorCollector-Mylar-Letter.pdf` and
+  `ThermoDynamicsParabolicMirrorCollector-Mylar-Prototype-TwoPanels-Letter.pdf`:
+  regenerated default-wall 32-petal and two-panel templates.
+- `ThermoDynamicsParabolicMirrorCollector-Box1p5in-Mylar-Letter.pdf` and
+  `ThermoDynamicsParabolicMirrorCollector-Box1p5in-Mylar-Prototype-TwoPanels-Letter.pdf`:
+  corresponding templates for the slightly different thick-wall optical curve.
+
+All four PDFs have five Letter landscape pages; print at Actual Size / 100%
+and verify the 100 mm ruler. Select the matching wall variant. The Cup
+geometry and its templates are unchanged. **`MylarParabolicMirrorCollector.3mf`
+is an existing legacy slicer project, not regenerated CAD. Replace its old
+collector objects with the revised STL and reslice; do not print its old
+embedded models or reuse cached toolpaths.**
+
+The CAD still reserves **0.0508 mm total reflective film plus 0.20 mm bedding**.
+The latest observation says both devices have two Mylar layers but does not
+give each layer's installed thickness. Two layers each 2 mil would total
+0.1016 mm, not the current 0.0508 mm. Measure the actual combined stack and
+change/re-export if necessary; no unverified thickness increase was assumed.
+
+Compare against the unchanged Cup using the same bulb/reflector, bulb-bottom
+height, volume, cup geometry, duration, room/start temperatures, cover
+arrangement and removal/measurement delay. Record the **absolute water
+elevation** as well as lamp settings. Alternate trial order and repeat.
+Keep the target in the water-containing region, but reject local plastic
+overheating; ideal focus is not a thermal safety certification. Confirm
+material limits and cup clearance under supervision before a full-duration
+trial. No new measured temperature improvement is claimed.
+
+### 12.6 Solid rim-to-lid backing for printing
+
+The upper outer rim now joins the square lid with **continuous solid annular
+backing**, rather than a thin hanging collar separated from the lid. Filling
+from the existing mirror mounting surface outward also removes the hidden
+annular pocket that could trap slicer supports. The backing overlaps the lid
+within its thickness and does not extend below the box seating plane.
+
+This changes only exterior structure: the optical curve, aperture, focal
+target, water position, box fit, cover height and approximately 16.3 mm cup
+clearance are unchanged. Existing revised Mylar templates still fit; their
+15 mm outside tabs use the upper portion of the now-taller straight rim.
+Both STL variants include the backing. Other overhangs, particularly beneath
+the square lid, still need slicer-specific consideration; this is not a claim
+that the entire part prints without supports.
+
+| Filled-rim printed part | 1-inch box walls | 1.5-inch box walls |
+| --- | --- | --- |
+| Solid volume | 408.05 cm3 | 466.35 cm3 |
+| Estimated ABS mass at 1.04 g/cm3 | 424 g | 485 g |
+| Added ABS versus the preceding hollow-rim revision | Approximately 34 g | Approximately 91 g |
+
+The thicker backing trades additional material and thermal mass for removal
+of the inaccessible support pocket. Include it in heating calibration rather
+than assuming the previous thermal results remain unchanged.
 
 ## References
 
