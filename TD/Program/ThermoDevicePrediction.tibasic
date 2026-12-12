@@ -1,0 +1,78 @@
+Define thermopredict()=
+Prgm
+Local startt,room,power,height,finalt,delta,status
+
+Disp "HEAT COLLECTION CUP"
+Disp "2 Mylar layers; glass inner"
+Disp "Empirical estimate, not exact."
+Disp "2027 B rules 4a/4c/4e"
+Disp "P: 100-125 W"
+Disp "h: table to bulb bottom"
+Disp "Reg h: 40/45/50 cm"
+Disp "State h: 40/45/50/55 cm"
+Disp "Nat h: 40-65 cm, step 1"
+Disp "Tests must use same h datum."
+Text "100 mL; same test heat time."
+Request "T start (C)?",startt,1,status
+If status=0 Then
+  Goto cancelled
+EndIf
+If not(startt>=0 and startt<100) Then
+  Text "ERROR: Start C needs 0<=T<100."
+  Return
+EndIf
+Request "T room (C)?",room,1,status
+If status=0 Then
+  Goto cancelled
+EndIf
+If not(room>-273.15) Then
+  Text "ERROR: Room C must > -273.15."
+  Return
+EndIf
+Request "P Lamp wattage (W)?",power,1,status
+If status=0 Then
+  Goto cancelled
+EndIf
+If not(power>0) Then
+  Text "ERROR: Lamp watts must > 0."
+  Return
+EndIf
+Request "h table to bulb bottom (cm)?",height,1,status
+If status=0 Then
+  Goto cancelled
+EndIf
+If not(height>0) Then
+  Text "ERROR: Height cm must > 0."
+  Return
+EndIf
+
+If power<100 or power>125 Then
+  Text "WARNING: Lamp not 100-125 W."
+EndIf
+If height<40 or height>65 or not(height=int(height)) Then
+  Text "WARNING: Non-rule bulb height."
+ElseIf not(height=40 or height=45 or height=50 or height=55) Then
+  Text "Height valid: Nationals only."
+ElseIf height=55 Then
+  Text "Height valid: State/Nat only."
+EndIf
+finalt:=startt+0.36*power-0.65*height+0.30*(room-startt)+9.0
+delta:=finalt-startt
+If finalt<0 or finalt>=100 Then
+  Text "WARNING: Not liquid-water T."
+  Disp "Model excludes phase changes."
+EndIf
+Disp "Tf=Ti+0.36*P-0.65*h"
+Disp "   +0.30*(Tr-Ti)+9"
+Disp "Start water temp (C)",approx(startt)
+Disp "Room temperature (C)",approx(room)
+Disp "Lamp power (W)",approx(power)
+Disp "Bulb height above table (cm)",approx(height)
+Disp "Predicted final (C)",approx(finalt)
+Disp "Predicted rise (C)",approx(delta)
+Text "Final C: "&string(approx(finalt))
+Return
+
+Lbl cancelled
+Text "Prediction cancelled."
+EndPrgm
